@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send an Interac e-Transfer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: #F5A623;
+      margin-bottom: 12px;
+    }
+    .logo span {
+      font-size: 30px; font-weight: 700; color: white;
+      font-family: Georgia, serif; line-height: 1;
+    }
+    .label { font-size: 13px; color: #888; margin-bottom: 3px; }
+    .email { font-size: 17px; font-weight: 600; color: #111; }
+    .section-title {
+      font-size: 13px; color: #888; text-align: center;
+      margin-bottom: 12px;
+    }
+    .banks { display: flex; flex-direction: column; gap: 8px; }
+    .bank-btn {
+      display: flex; align-items: center; gap: 14px;
+      width: 100%; padding: 13px 15px;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .bank-btn:hover { background: #f9f9f9; border-color: #d0d0d0; }
+    .bank-btn:active { transform: scale(0.99); }
+    .bank-logo {
+      width: 40px; height: 40px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; flex-shrink: 0; color: white;
+    }
+    .bank-name { font-size: 15px; font-weight: 600; color: #111; }
+    .bank-sub { font-size: 12px; color: #888; margin-top: 1px; }
+    .arrow { margin-left: auto; color: #ccc; font-size: 18px; }
+    .footer {
+      font-size: 11px; color: #aaa; text-align: center;
+      margin-top: 1.25rem; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="logo"><span>e</span></div>
+      <div class="label">Send an Interac e-Transfer to</div>
+      <div class="email">mikelallier@hotmail.com</div>
+    </div>
+
+    <p class="section-title">Select your bank to continue</p>
+
+    <div class="banks">
+      <a class="bank-btn" href="https://www.tdcanadatrust.com/accounts/index-banking.jsp" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#00A651;">TD</div>
+        <div><div class="bank-name">TD Canada Trust</div><div class="bank-sub">EasyWeb online banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.scotiabank.com/ca/en/personal/bank-accounts/digital-banking.html" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#EC111A;">BNS</div>
+        <div><div class="bank-name">Scotiabank</div><div class="bank-sub">Scotia OnLine</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.rbcroyalbank.com/personal.html" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#003F87;">RBC</div>
+        <div><div class="bank-name">RBC Royal Bank</div><div class="bank-sub">RBC Online Banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.bmo.com/main/personal/bank-accounts/" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#0079C1;">BMO</div>
+        <div><div class="bank-name">BMO Bank of Montreal</div><div class="bank-sub">BMO Online Banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.cibc.com/en/personal-banking.html" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#C01A1B;">CIBC</div>
+        <div><div class="bank-name">CIBC</div><div class="bank-sub">CIBC Online Banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.desjardins.com/ca/personal/index.jsp" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#009A44;">DJ</div>
+        <div><div class="bank-name">Desjardins</div><div class="bank-sub">AccèsD Internet</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.tangerine.ca/en" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#FF6720;">TAN</div>
+        <div><div class="bank-name">Tangerine</div><div class="bank-sub">Tangerine Online Banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.simplii.com/en/home.html" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#4B286D;">SMP</div>
+        <div><div class="bank-name">Simplii Financial</div><div class="bank-sub">Simplii Online Banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.nbc.ca/personal.html" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#E31837;">NBC</div>
+        <div><div class="bank-name">National Bank</div><div class="bank-sub">NBC Online Banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="bank-btn" href="https://www.hsbc.ca/ways-to-bank/online-banking/" target="_blank" rel="noopener">
+        <div class="bank-logo" style="background:#DB0011;">HSBC</div>
+        <div><div class="bank-name">HSBC Canada</div><div class="bank-sub">HSBC Online Banking</div></div>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+
+    <p class="footer">You'll be taken to your bank's login page.<br>Complete the e-Transfer from there.</p>
+  </div>
+</body>
+</html>

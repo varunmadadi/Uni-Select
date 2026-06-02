@@ -23,10 +23,7 @@
       width: 100%;
       box-shadow: 0 2px 16px rgba(0,0,0,0.08);
     }
-    .header {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
+    .header { text-align: center; margin-bottom: 1.5rem; }
     .logo {
       display: inline-flex;
       align-items: center;
@@ -40,11 +37,35 @@
       font-size: 30px; font-weight: 700; color: white;
       font-family: Georgia, serif; line-height: 1;
     }
-    .label { font-size: 13px; color: #888; margin-bottom: 3px; }
+    .label { font-size: 13px; color: #888; margin-bottom: 6px; }
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .email { font-size: 17px; font-weight: 600; color: #111; }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #555;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #e4e4e4; }
+    .copy-btn.copied { background: #e6f4ea; color: #2e7d32; }
     .section-title {
       font-size: 13px; color: #888; text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 12px; margin-top: 1.5rem;
     }
     .banks { display: flex; flex-direction: column; gap: 8px; }
     .bank-btn {
@@ -79,7 +100,15 @@
     <div class="header">
       <div class="logo"><span>e</span></div>
       <div class="label">Send an Interac e-Transfer to</div>
-      <div class="email">mikelallier@hotmail.com</div>
+      <div class="email-row">
+        <span class="email">mikelallier@hotmail.com</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyEmail()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
     </div>
 
     <p class="section-title">Select your bank to continue</p>
@@ -139,5 +168,20 @@
 
     <p class="footer">You'll be taken to your bank's login page.<br>Complete the e-Transfer from there.</p>
   </div>
+
+  <script>
+    function copyEmail() {
+      navigator.clipboard.writeText('mikelallier@hotmail.com').then(function() {
+        var btn = document.getElementById('copyBtn');
+        var label = document.getElementById('copyLabel');
+        btn.classList.add('copied');
+        label.textContent = 'Copied!';
+        setTimeout(function() {
+          btn.classList.remove('copied');
+          label.textContent = 'Copy';
+        }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
